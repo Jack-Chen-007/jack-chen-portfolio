@@ -1,0 +1,141 @@
+:root {
+  --bg: #f7f5f0;
+  --paper: #ffffff;
+  --ink: #1b2230;
+  --muted: #5d6676;
+  --line: #e3dfd6;
+  --accent: #1f3a5f;
+  --accent-soft: #e8edf4;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px clamp(20px, 5vw, 64px);
+  background: rgba(247, 245, 240, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 600 18px var(--serif); color: var(--ink); }
+.nav nav { display: flex; gap: 22px; }
+.nav nav a { color: var(--muted); font-size: 14px; font-weight: 500; }
+.nav nav a:hover { color: var(--ink); text-decoration: none; }
+
+main { max-width: 920px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 88px 0 72px;
+}
+.photo {
+  position: relative;
+  width: 200px;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.initials { font: 600 56px var(--serif); color: #fff; letter-spacing: 2px; }
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+h1 { font: 600 clamp(36px, 5vw, 52px)/1.1 var(--serif); margin-bottom: 16px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 560px; margin-bottom: 28px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.block { padding: 56px 0; border-top: 1px solid var(--line); }
+h2 { font: 600 28px var(--serif); margin-bottom: 28px; }
+h3 { font-size: 17px; font-weight: 600; }
+
+.prose p { max-width: 680px; margin-bottom: 14px; }
+
+.role { margin-bottom: 36px; }
+.role:last-child { margin-bottom: 0; }
+.role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.when { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.title { color: var(--muted); font-style: italic; font-family: var(--serif); font-size: 17px; margin: 2px 0 10px; }
+.role ul { padding-left: 18px; }
+.role li { margin-bottom: 6px; }
+.role li::marker { color: var(--accent); }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px;
+}
+.card h3 { margin-bottom: 8px; line-height: 1.35; }
+.card p:last-child { color: var(--muted); font-size: 15px; }
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+
+.contact > p { color: var(--muted); margin-bottom: 20px; }
+.links { list-style: none; }
+.links li { display: flex; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.links span { width: 90px; color: var(--muted); font-size: 14px; }
+
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
+
+@media (max-width: 680px) {
+  .nav nav { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+  .photo { width: 150px; }
+  .cards { grid-template-columns: 1fr; }
+  .role-head { flex-direction: column; gap: 0; }
+}
