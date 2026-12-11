@@ -2,7 +2,7 @@
 
 Static personal portfolio site (HTML + CSS, no build step, no dependencies).
 
-**Live site:** https://GITHUB-USERNAME.github.io/jack-chen-portfolio/
+**Live site:** https://Jack-Chen-007.github.io/jack-chen-portfolio/
 
 ## Structure
 
